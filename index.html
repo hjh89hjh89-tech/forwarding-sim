@@ -122,6 +122,11 @@ html.pc main,html.pc header .t,html.pc .bar{max-width:1440px}
 .ref .ans{font-size:15px;border-width:2px;padding:10px 14px}
 .ref .chat{margin:8px 0}
 @media(prefers-reduced-motion:no-preference){.fb,.alert,.tl li{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}}
+.jf{display:block;margin-top:18px;background:#14213D;border:1px solid #2A3550;color:#fff;border-radius:14px;padding:16px 18px;text-decoration:none}
+.jf small{color:#F6A85A;font-weight:700;font-size:13px}.jf b{display:block;font-size:19px;margin:4px 0 6px}
+.jf span{display:block;color:#CBD5E1;font-size:14px;line-height:1.55}.jf em{display:inline-block;margin-top:10px;font-style:normal;background:#F28C28;color:#14213D;font-weight:700;border-radius:20px;padding:6px 14px;font-size:14px}
+.jfs{margin-top:22px;background:#14213D;color:#fff;border-radius:14px;padding:16px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.jfs b{font-size:22px;color:#F6A85A}.jfs span{font-size:18px;color:#CBD5E1}
 </style>
 </head>
 <body>
@@ -207,6 +212,7 @@ V[7]=()=>{const t=total();return`<div class="hero"><p style="margin:0">수출 �
 ${STEPS.map((n,i)=>{const p=st.pts[i+1]||0;return`<div class="sb"><span>${i+1}. ${n}</span><span class="tr"><i style="width:${Math.round(p/MAX[i]*100)}%"></i></span><b>${p}/${MAX[i]}</b></div>`}).join('')}
 <h3>오늘 처리한 흐름</h3><div class="flow">${['카톡 의뢰','빠진 정보 확인','배 고르기','견적 회신','부킹 요청','부킹 컨펌','부킹 조회','운송오더','반입','선적 · 출항','도착'].map(x=>`<span>${x}</span>`).join('')}</div>
 <p>포워더는 이 흐름 사이사이에서 화주, 선사, 운송사, 관세사를 이어 줍니다. 일정이 바뀌면 먼저 알리는 것이 가장 중요합니다.</p>
+<a class="jf" href="https://hjh89hjh89-tech.github.io/job-finder/" target="_blank" rel="noopener"><small>한 가지 더 · 재미로 가볍게</small><b>나에게 맞는 물류 직무 찾기</b><span>질문 20개, 2~3분이면 끝나요. 포워더, 콘솔사, 선사, 터미널… 나는 어디가 잘 맞을까?</span><em>해 보기 →</em></a>
 <button class="btn btn2" id="rs" style="width:100%">처음부터 다시</button>
 <button class="btn btn2" data-case="im" style="width:100%;margin-top:8px">수입 사례 하기</button>
 <p class="foot">회사, 선사, 운임, 일정은 모두 교육용 가상 자료입니다</p>`};
@@ -263,7 +269,7 @@ SV[6]=()=>{const s=info(),E=EV(s).filter(e=>e[0][0]!='Q');const n=Math.min(sc.ev
 return`${steps()}<h2>6. 화물추적</h2><div class="cols"><div><ul class="tl">${E.slice(0,n+1).map(e=>`<li class="${e[3]?'warn':''}"><div class="tm">${e[0]}</div><div class="ev">${e[1]}</div><div class="mute">${esc(e[2])}</div></li>`).join('')}</ul>${n<E.length-1?`<button class="btn btn2" id="sev" style="width:auto">다음 소식 →</button>`:''}</div>
 <div><div class="mission"><b>돌발</b> 출항이 하루 밀리면 어떻게 할까?<br><b>질문</b> "우리 화물 지금 어디 있어요?" 무엇으로 조회할까?</div>${sc.rv?`<div class="ans"><b>정답</b> 화주에게 먼저 바뀐 일정 안내 (도착 ${s.delay.eta}, 납기까지 여유 ${s.delay.left}) · 하루 지연이면 그대로 진행</div><div class="ans"><b>정답</b> 컨테이너 번호나 B/L 번호로 선사 · 터미널 조회</div>`:''}</div></div>`};
 SV[7]=()=>`${steps()}<h2>정리 · 포워더가 오늘 한 일</h2><div class="flow">${['카톡 의뢰','빠진 정보 확인','배 고르기','견적 회신','부킹 요청','부킹 컨펌','부킹 조회','운송오더','반입','선적 · 출항','도착'].map(x=>`<span style="font-size:22px;padding:10px 18px">${x}</span>`).join('')}</div>
-<table class="st"><tr><td><b>의뢰 접수</b></td><td>중량 · 위험물 · 거래 조건 · 도착 희망일은 꼭 묻는다</td></tr><tr><td><b>스케줄</b></td><td>화물 준비일과 납기 사이, 반입마감이 맞는 배</td></tr><tr><td><b>견적</b></td><td>거래 조건(CIF · FOB)으로 누가 무엇을 내는지 나눈다</td></tr><tr><td><b>부킹 · 오더</b></td><td>도착항 · 컨 규격 · 위험물을 다시 확인, 오더 전에 부킹 조회, 운송사엔 필요한 정보만</td></tr><tr><td><b>추적</b></td><td>일정이 바뀌면 화주가 묻기 전에 먼저 알린다</td></tr></table>`;
+<table class="st"><tr><td><b>의뢰 접수</b></td><td>중량 · 위험물 · 거래 조건 · 도착 희망일은 꼭 묻는다</td></tr><tr><td><b>스케줄</b></td><td>화물 준비일과 납기 사이, 반입마감이 맞는 배</td></tr><tr><td><b>견적</b></td><td>거래 조건(CIF · FOB)으로 누가 무엇을 내는지 나눈다</td></tr><tr><td><b>부킹 · 오더</b></td><td>도착항 · 컨 규격 · 위험물을 다시 확인, 오더 전에 부킹 조회, 운송사엔 필요한 정보만</td></tr><tr><td><b>추적</b></td><td>일정이 바뀌면 화주가 묻기 전에 먼저 알린다</td></tr></table><div class="jfs"><b>한 가지 더 · 재미로 보는 물류 직무 찾기</b><span>휴대폰 결과 화면 맨 아래 버튼을 눌러 보세요 · hjh89hjh89-tech.github.io/job-finder/</span></div>`;
 
 // ===== 수입 사례 =====
 const STEPS_I=['의뢰 접수','스케줄 확인','운임 견적','선적 서류','통관 · 운송오더','화물추적'];
@@ -330,6 +336,7 @@ VI[7]=()=>{const t=total();return`<div class="hero"><p style="margin:0">수입 �
 ${STEPS_I.map((n,i)=>{const p=st.pts[i+1]||0;return`<div class="sb"><span>${i+1}. ${n}</span><span class="tr"><i style="width:${Math.round(p/MAX[i]*100)}%"></i></span><b>${p}/${MAX[i]}</b></div>`}).join('')}
 <h3>오늘 처리한 흐름</h3><div class="flow">${FLOW_I.map(x=>`<span>${x}</span>`).join('')}</div>
 <p>수입은 해외 파트너, 선사, 관세사, 운송사를 이어서 화물이 공장에 들어오고 빈 컨테이너를 반납할 때까지 관리합니다.</p>
+<a class="jf" href="https://hjh89hjh89-tech.github.io/job-finder/" target="_blank" rel="noopener"><small>한 가지 더 · 재미로 가볍게</small><b>나에게 맞는 물류 직무 찾기</b><span>질문 20개, 2~3분이면 끝나요. 포워더, 콘솔사, 선사, 터미널… 나는 어디가 잘 맞을까?</span><em>해 보기 →</em></a>
 <button class="btn btn2" id="rs" style="width:100%">처음부터 다시</button>
 <button class="btn btn2" data-case="ex" style="width:100%;margin-top:8px">수출 사례 하기</button>
 <p class="foot">회사, 선사, 운임, 일정은 모두 교육용 가상 자료입니다</p>`};
@@ -363,7 +370,7 @@ SVI[6]=()=>{const n=Math.min(sc.ev,EVI.length-1);
 return`${steps()}<h2>6. 화물추적</h2><div class="cols"><div><ul class="tl">${EVI.slice(0,n+1).map(e=>`<li class="${e[3]?'warn':''}"><div class="tm">${e[0]}</div><div class="ev">${e[1]}</div><div class="mute">${esc(e[2])}</div></li>`).join('')}</ul>${n<EVI.length-1?`<button class="btn btn2" id="sev" style="width:auto">다음 소식 →</button>`:''}</div>
 <div><div class="mission"><b>질문</b> "빈 컨테이너, 창고로 며칠 써도 되죠?" 어떻게 답할까?<br><b>질문</b> "배 들어왔어요?" 무엇으로 조회할까?</div>${sc.rv?`<div class="ans"><b>정답</b> 반납 기한과 비용을 안내하고, 선사가 정한 CY(${IM.ret}) 반납 일정을 잡는다</div><div class="ans"><b>정답</b> B/L 번호나 컨테이너 번호로 선사 · 터미널 조회</div>`:''}</div></div>`};
 SVI[7]=()=>`${steps()}<h2>정리 · 수입 한 건에서 포워더가 한 일</h2><div class="flow">${FLOW_I.map(x=>`<span style="font-size:22px;padding:10px 18px">${x}</span>`).join('')}</div>
-<table class="st"><tr><td><b>의뢰 접수</b></td><td>중량 · 위험물 · 공급사 연락처 · 도착 희망일을 묻는다</td></tr><tr><td><b>스케줄</b></td><td>출고일 뒤에 마감, 입항 뒤 통관 · 배송 기간까지 더해 납기 확인</td></tr><tr><td><b>견적</b></td><td>FOB 수입은 해상운임과 도착지 비용이 수입자 몫, 세금은 따로</td></tr><tr><td><b>선적 서류</b></td><td>B/L 사본의 수하인 · 양하항 · 중량을 확인하고, 도착 통지를 보낸다</td></tr><tr><td><b>통관 · 운송</b></td><td>수리와 D/O를 확인하고 반출, 빈 컨테이너는 정한 CY에 반납</td></tr></table>`;
+<table class="st"><tr><td><b>의뢰 접수</b></td><td>중량 · 위험물 · 공급사 연락처 · 도착 희망일을 묻는다</td></tr><tr><td><b>스케줄</b></td><td>출고일 뒤에 마감, 입항 뒤 통관 · 배송 기간까지 더해 납기 확인</td></tr><tr><td><b>견적</b></td><td>FOB 수입은 해상운임과 도착지 비용이 수입자 몫, 세금은 따로</td></tr><tr><td><b>선적 서류</b></td><td>B/L 사본의 수하인 · 양하항 · 중량을 확인하고, 도착 통지를 보낸다</td></tr><tr><td><b>통관 · 운송</b></td><td>수리와 D/O를 확인하고 반출, 빈 컨테이너는 정한 CY에 반납</td></tr></table><div class="jfs"><b>한 가지 더 · 재미로 보는 물류 직무 찾기</b><span>휴대폰 결과 화면 맨 아래 버튼을 눌러 보세요 · hjh89hjh89-tech.github.io/job-finder/</span></div>`;
 SVI[0]=()=>SV[0]();
 
 const isPC=()=>location.hash=='#pc'||(!location.hash.startsWith('#screen')&&location.hash!='#m'&&innerWidth>=1100);
