@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포워딩 실무 체험</title>
+<meta name="claude:search" content="신입 포워더가 되어 가상 수출 의뢰 한 건을 처음부터 끝까지 처리해 보는 휴대폰용 실습 프로그램입니다. 카톡 의뢰 접수, 선적 스케줄 고르기, 운임 견적, 부킹, 운송오더, 화물추적을 단계별로 풀고 바로 해설과 점수를 받습니다. 물류 교육용 시뮬레이션, 업무 흐름 체험 게임에 가깝습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1729);--ink:light-dark(#14213D,#E8ECF4);--mute:light-dark(#4A5568,#A9B3C4);--line:light-dark(#E3E1D8,#2A3550);--card:light-dark(#F6F5F0,#18233A);--navy:#14213D;--org:#F28C28;--orgt:light-dark(#A84F0A,#F6A85A);--pe:light-dark(#FDEFE0,#3A2A18);--ok:light-dark(#1F7A4D,#5FD39A);--okb:light-dark(#E6F4EC,#123526);--no:light-dark(#B42318,#FF8A80);--nob:light-dark(#FDECEA,#3A1A18);--chat:light-dark(#B2C7DA,#22324F);--bub:light-dark(#ffffff,#2B3A5A);--me:light-dark(#FEE500,#C9B400)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:16px 16px 12px;position:sticky;top:0;z-index:5}
+header .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;max-width:720px;margin:0 auto}
+header b{font-size:17px}header span{font-size:13px;color:#C9CFDA}
+.bar{display:flex;gap:4px;max-width:720px;margin:10px auto 0}
+.bar i{flex:1;height:6px;border-radius:3px;background:#34405E}.bar i.on{background:var(--org)}.bar i.done{background:#8FA0C0}
+main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.15;margin:8px 0 8px}
+h2{font-size:22px;line-height:1.25;margin:4px 0 6px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:6px 0}.mute{color:var(--mute);font-size:14px}
+.mission{background:var(--pe);border-radius:12px;padding:12px 14px;margin:12px 0}
+.mission b{color:var(--orgt)}
+.chat{background:var(--chat);border-radius:14px;padding:12px;margin:12px 0}
+.msg{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.av{flex:none;width:36px;height:36px;border-radius:12px;background:#F28C28;color:#14213D;font-weight:800;display:grid;place-items:center;font-size:14px}
+.av.d{background:#5B7DB1;color:#fff}.av.s{background:#14213D;color:#fff}
+.who{font-size:12.5px;color:light-dark(#2B3A55,#C9D3E6);margin-bottom:2px}
+.bub{background:var(--bub);border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:15px;max-width:520px;white-space:pre-line}
+.msg.me{justify-content:flex-end}.msg.me .bub{background:var(--me);color:#14213D;border-radius:14px 4px 14px 14px}
+.f{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 10px;align-items:center;margin:8px 0}
+label.l{font-weight:700;font-size:15px}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+select:focus,button:focus-visible,.opt:focus-within{outline:3px solid var(--org);outline-offset:1px}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;min-height:44px;cursor:pointer;background:var(--bg)}
+.opt input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#F28C28}
+.opt.sel{border-color:var(--org);background:var(--pe)}
+.opt.good{border-color:var(--ok);background:var(--okb)}.opt.bad{border-color:var(--no);background:var(--nob)}
+.opt small{display:block;color:var(--mute);font-size:13.5px}
+.ship{display:grid;gap:10px;margin:10px 0}
+.sc{border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;display:block;background:var(--bg)}
+.sc.sel{border-color:var(--org);background:var(--pe)}.sc.good{border-color:var(--ok);background:var(--okb)}.sc.bad{border-color:var(--no);background:var(--nob)}
+.sc .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sc .vn{font-weight:800;font-size:17px}.sc .ln{font-size:13px;color:var(--mute)}
+.dates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center}
+.dates div{background:var(--card);border-radius:8px;padding:5px 2px;font-size:13px;line-height:1.3}
+.dates b{display:block;font-size:15px}
+.rate{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.rate td{border-bottom:1px solid var(--line);padding:9px 4px;vertical-align:top}
+.rate td.r{text-align:right;white-space:nowrap;font-weight:700}
+.rate tr.inc td{background:var(--pe)}.rate tr.good td{background:var(--okb)}.rate tr.bad td{background:var(--nob)}
+.rate input{width:22px;height:22px;accent-color:#F28C28}
+.doc{border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;margin:10px 0}
+.doc .hd{background:var(--navy);color:#fff;padding:8px 12px;font-weight:700}
+.row{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);cursor:pointer;min-height:48px}
+.row .k{font-size:13.5px;color:var(--mute)}.row .v{font-weight:700}
+.row .tg{font-size:12.5px;border-radius:10px;padding:2px 8px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.row.sel{background:var(--pe)}.row.sel .tg{background:var(--org);color:#14213D;border-color:var(--org)}
+.row.good{background:var(--okb)}.row.bad{background:var(--nob)}
+.conf{border-radius:12px;background:var(--navy);color:#fff;padding:14px;margin:12px 0}
+.conf .g{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:4px 10px;font-size:15px;margin-top:6px}
+.conf .g span{color:#C9CFDA}
+button{font:inherit;font-weight:700;font-size:16px;min-height:48px;border-radius:12px;border:0;padding:10px 18px;cursor:pointer}
+.btn{background:var(--org);color:#14213D;width:100%;margin-top:16px}
+.btn2{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--card);border:1.5px solid var(--line)}
+.fb .pt{font-weight:800;font-size:18px;color:var(--orgt)}
+.fb ul{margin:6px 0 0;padding-left:18px}.fb li{margin:4px 0}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+.tl{list-style:none;margin:12px 0;padding:0;border-left:3px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:4px 0 14px 18px}
+.tl li::before{content:"";position:absolute;left:-9px;top:9px;width:15px;height:15px;border-radius:50%;background:var(--org);border:3px solid var(--bg)}
+.tl li.warn::before{background:var(--no)}
+.tl .tm{font-size:13px;color:var(--mute)}.tl .ev{font-weight:700}
+.alert{border:2px solid var(--no);border-radius:12px;padding:12px;margin:10px 0;background:var(--nob)}
+.score{font-size:56px;font-weight:800;line-height:1;color:var(--orgt)}
+.sb{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:8px 0;font-size:15px}
+.sb .tr{height:12px;background:var(--card);border-radius:6px;overflow:hidden}.sb .tr i{display:block;height:100%;background:var(--org)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.flow span{background:var(--card);border-radius:20px;padding:6px 12px;font-size:14px;font-weight:700}
+.hero{background:var(--navy);color:#fff;border-radius:16px;padding:20px 18px;margin:6px 0 14px}
+.hero h1{color:#fff;margin:0 0 8px}.hero p{color:#C9CFDA}
+.foot{font-size:13px;color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:10px}
+.scr{font-size:22px;line-height:1.45}
+.scr header{display:none}
+.scr main{max-width:1500px;padding:24px 40px 110px}
+.scr h2{font-size:40px;margin:0 0 14px}.scr .mute{font-size:20px}
+.scr .stp{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.scr .stp span{font-size:16px;padding:4px 12px;border-radius:16px;background:var(--card);color:var(--mute);font-weight:700}
+.scr .stp span.on{background:var(--org);color:#14213D}
+.scr .mission{font-size:24px;padding:14px 20px}
+.scr .chat{padding:20px}.scr .bub{font-size:25px;max-width:900px}.scr .who{font-size:18px}.scr .av{width:52px;height:52px;font-size:20px}
+.st{width:100%;border-collapse:collapse;font-size:23px;margin:10px 0}
+.st th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-size:19px}
+.st td{border-bottom:1.5px solid var(--line);padding:12px}
+.st td.r{text-align:right;font-weight:800;white-space:nowrap}
+.st tr.g td{background:var(--okb)}.st tr.y td{background:var(--pe)}.st tr.x td{background:var(--nob)}
+.st .why{display:block;font-size:17px;color:var(--mute);font-weight:400}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.scr .conf{font-size:24px;padding:20px 24px}.scr .conf .g{font-size:24px;grid-template-columns:minmax(0,8em) minmax(0,1fr)}
+.scr .tl li{padding-bottom:18px}.scr .tl .ev{font-size:26px}.scr .tl .tm{font-size:18px}
+.scr .alert{font-size:24px}
+.ctl{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;justify-content:center;align-items:center;padding:12px;background:light-dark(rgba(255,255,255,.94),rgba(15,23,41,.94));border-top:1px solid var(--line)}
+.ctl button{min-width:150px}.ctl .rv{background:var(--navy);color:#fff}.ctl .rv.on{background:var(--ok)}
+.qrs{position:fixed;top:14px;right:18px;background:#fff;padding:8px;border-radius:10px;text-align:center;font-size:13px;color:#14213D;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.qrbig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;margin-top:20px}
+.qrbig .q{background:#fff;padding:18px;border-radius:16px}
+.ans{border:3px solid var(--ok);background:var(--okb);border-radius:14px;padding:14px 20px;margin:14px 0;font-size:23px}
+.ans b{color:var(--ok)}
+html.pc main,html.pc header .t,html.pc .bar{max-width:1440px}
+.pcw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.ref{position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto;background:var(--card);border-radius:16px;padding:16px 18px}
+.ref::before{content:"기준 자료";display:inline-block;font-size:13px;font-weight:800;background:var(--navy);color:#fff;border-radius:10px;padding:2px 10px;margin-bottom:6px}
+.ref .stp,.ref h2{display:none}
+.ref .cols{grid-template-columns:minmax(0,1fr);gap:4px}
+.ref .st{font-size:15px;background:var(--bg)}.ref .st th{font-size:14px;padding:8px 10px}.ref .st td{padding:9px 10px}.ref .st .why{font-size:13px}
+.ref .ans{font-size:15px;border-width:2px;padding:10px 14px}
+.ref .chat{margin:8px 0}
+@media(prefers-reduced-motion:no-preference){.fb,.alert,.tl li{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header><div class="t"><b>포워딩 실무 체험</b><span id="hs">시작</span></div><div class="bar" id="bar"></div></header>
+<main id="app"><p>불러오는 중…</p></main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const FX=1400;
+const STEPS=['의뢰 접수','스케줄 확인','운임 견적','부킹','운송오더','화물추적'];
+const MAX=[20,15,20,14,20,15];
+const SHIPS=[
+ {id:'A',line:'한바다라인',vn:'SEA BREEZE 2601E',tml:'신항 ○○터미널',doc:'1/2 12:00',cut:'1/3 17:00',etd:'1/4',eta:'1/6',of:420,pts:0,why:'반입마감(1/3)이 화물 준비일(1/5)보다 빨라 못 실습니다'},
+ {id:'B',line:'동해마린',vn:'BLUE OCEAN 2602E',tml:'신항 ○○터미널',doc:'1/6 12:00',cut:'1/7 17:00',etd:'1/8',eta:'1/10',of:380,pts:10,why:'화물 준비(1/5) 뒤 마감까지 이틀 여유, 1/10 도착으로 납기(1/15)도 넉넉합니다'},
+ {id:'C',line:'남해쉬핑',vn:'STAR PACIFIC 2601E',tml:'북항 ○○터미널',doc:'1/9 12:00',cut:'1/10 17:00',etd:'1/12',eta:'1/17',of:350,pts:0,why:'운임은 싸지만 1/17 도착이라 납기(1/15)를 넘깁니다'},
+ {id:'D',line:'한바다라인',vn:'GOLDEN WAVE 2603E',tml:'신항 ○○터미널',doc:'1/9 12:00',cut:'1/10 17:00',etd:'1/11',eta:'1/14',of:420,pts:6,why:'실을 수는 있지만 1/14 도착이라 납기까지 하루뿐입니다. 하루만 밀려도 늦습니다'}];
+const S1F=[['kind','업무 구분',['수출','수입'],'수출'],['pol','출발항',['KRPUS 부산','KRINC 인천','CNSHA 상해'],'KRPUS 부산'],['pod','도착항',['CNSHA 상해','CNNGB 닝보','JPTYO 도쿄'],'CNSHA 상해'],['ctr','컨테이너',['20DC','40DC','40HC','40RF'],'40HC'],['qty','수량',['1대','2대','3대'],'1대'],['site','상차지',['김해 공장','창원 공장','부산 강서'],'김해 공장'],['ready','화물 준비일',['1/3','1/5','1/8'],'1/5']];
+const S1C=[['w','화물 중량',true,'무게에 따라 차량과 과적 여부가 정해집니다'],['dg','위험물 여부',true,'위험물이면 선사 승인과 할증이 필요합니다'],['inc','거래 조건 (FOB, CIF 등)',true,'누가 해상운임을 내는지 정해집니다'],['due','도착 희망일',true,'어느 배를 탈지 정하는 기준입니다'],['pic','화물 사진',false,'일반 화물 견적에는 없어도 됩니다'],['col','컨테이너 색깔',false,'색은 선사마다 다를 뿐, 정할 일이 아닙니다']];
+const S3=[['of','해상운임 (O/F) · 40HC',null,true,'CIF는 수출자가 도착항까지 해상운임을 냅니다'],['thc','부산 터미널 처리비 (THC)',190000,true,'출발지 터미널 비용은 수출자 몫'],['doc','서류 발급비 (DOC FEE)',50000,true,'B/L 발급 비용'],['seal','컨테이너 봉인 (SEAL)',10000,true,'컨테이너를 잠그는 봉인 비용'],['trk','내륙운송 김해 ↔ 신항 (왕복)',420000,true,'공장까지 컨테이너를 가져갔다 오는 비용'],['dthc','상해 터미널 처리비 (DTHC)',220000,false,'도착지 비용은 수입자(바이어) 몫'],['cc','상해 수입통관 수수료',150000,false,'수입통관은 수입자가 현지에서 합니다']];
+const S4=[['ship','선사 · 선명',null,true],['pol','출발항 (POL)','KRPUS 부산',true],['pod','도착항 (POD)','CNNGB 닝보',false,'의뢰는 CNSHA 상해'],['ctr','컨테이너','40DC × 1',false,'의뢰는 40HC'],['cmd','품명','REFRIGERATOR PARTS',true],['wt','총중량','18,000 KG',true],['dg','위험물','해당 있음 (DG)',false,'화주가 일반 화물이라고 했습니다'],['shp','화주','㈜한빛전자',true]];
+const S4Q=[['bk','부킹번호',true],['ecy','공컨 픽업 CY',true],['tml','반입 터미널',true],['cut','반입마감 시간',true],['of','해상운임 금액',false],['quo','화주에게 낸 견적가',false]];
+const S5F=s=>[['bk','부킹번호',[s.bk,'BKG-0000-0000'],s.bk],['ctr','컨테이너',['40HC × 1','40DC × 1','20DC × 2'],'40HC × 1'],['ecy','공컨 픽업지',['신항 ○○CY','북항 ○○CY','김해 공장'],'신항 ○○CY'],['site','작업지',['김해 공장','신항 ○○터미널'],'김해 공장'],['day','작업일',s.days,s.day],['to','반입지',[s.tml,'북항 ○○터미널'],s.tml],['wt','중량 전달',['18톤이라고 알림','안 알려도 됨'],'18톤이라고 알림']];
+let st={};
+const fresh=c=>({case:c||'ex',step:0,a:{},done:{},pts:{},ev:0});
+const save=()=>{try{localStorage.setItem('fwsim1',JSON.stringify(st))}catch(e){}};
+const ship=()=>SHIPS[1];
+const info=()=>{const s=ship();const B=s.id=='B';return{...s,bk:B?'DHM2601-0457':'HBL2603-0218',days:B?['1/4','1/6','1/8']:['1/4','1/6','1/8'],day:'1/6',okDays:B?['1/6']:['1/6','1/8'],delay:B?{etd:'1/9',eta:'1/11',left:'4일'}:{etd:'1/12',eta:'1/15',left:'0일'}}};
+const total=()=>Math.round(Object.values(st.pts).reduce((a,b)=>a+b,0)/MAX.reduce((a,b)=>a+b,0)*100);
+function bar(){$('#bar').innerHTML=STEPS.map((_,i)=>`<i class="${i+1==st.step?'on':st.done[i+1]?'done':''}"></i>`).join('');$('#hs').textContent=st.step==0?'시작':st.step>6?'결과':`${st.step} / 6 · ${(st.case=='im'?STEPS_I:STEPS)[st.step-1]}`}
+const chat=list=>`<div class="chat">${list.map(([w,t,me,av])=>`<div class="msg${me?' me':''}">${me?'':`<div class="av ${av||''}">${esc(w[0])}</div>`}<div>${me?'':`<div class="who">${esc(w)}</div>`}<div class="bub">${esc(t)}</div></div></div>`).join('')}</div>`;
+const fb=(p,m,items)=>`<div class="fb"><div class="pt">${p} / ${m}점</div><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+const next=lbl=>`<button class="btn" id="nx">${lbl||'다음 단계로'}</button>`;
+const sel=(id,opts,v,dis)=>`<select id="${id}"${dis?' disabled':''}><option value="">선택</option>${opts.map(o=>`<option${o==v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+const V={};
+V[0]=()=>{const cur=st.done[1]?(st.case=='im'?'수입':'수출'):'';return`<div class="hero"><h1>오늘 당신은 신입 포워더입니다</h1><p>화주에게서 의뢰가 한 건 들어왔습니다. 빔 화면의 자료를 보면서 휴대폰으로 답을 고르세요. 단계마다 바로 해설이 나옵니다.</p></div>
+<p class="mute">강사가 안내하는 사례를 고르세요 · 한 사례에 약 25~30분 · 혼자 또는 옆 사람과 같이 풀어도 됩니다.</p>
+${cur?next(`${cur} 사례 ${st.done[6]?'결과 보기':'이어서 하기'}`):''}
+<button class="btn${cur?' btn2':''}" data-case="ex" style="width:100%;margin-top:8px">수출 사례 시작 · 김해 공장 → 상해</button>
+<button class="btn btn2" data-case="im" style="width:100%;margin-top:8px">수입 사례 시작 · 상해 → 김해 공장</button>
+<p class="foot">회사, 선사, 운임, 일정은 모두 교육용 가상 자료입니다 · 동명대학교 항만물류시스템학과 현직자 특강<br><button class="btn2" id="toscr" style="min-height:36px;font-size:13px;padding:4px 12px;margin-top:8px">강사용 빔 화면</button></p>`};
+V[1]=()=>{const d=st.done[1];return`<h2>1. 의뢰 접수</h2>
+<div class="mission"><b>미션 1</b> 빔 화면의 카톡 의뢰를 보고 접수표를 채우세요.</div>
+${S1F.map(([k,l,o])=>`<div class="f"><label class="l" for="s1_${k}">${l}</label>${sel('s1_'+k,o,st.a['s1_'+k],d)}</div>`).join('')}
+<div class="mission"><b>미션 2</b> 견적을 내려면 더 물어봐야 할 것을 모두 고르세요.</div>
+<div class="opts">${S1C.map(([k,l,ok])=>{const c=!!st.a['c1_'+k];return`<label class="opt ${d?(c==ok?'good':'bad'):c?'sel':''}"><input type="checkbox" id="c1_${k}"${c?' checked':''}${d?' disabled':''}><span>${l}</span></label>`}).join('')}</div>
+${d?fb(st.pts[1],MAX[1-1],[...S1F.filter(([k,, ,ans])=>st.a['s1_'+k]!=ans).map(([k,l,,ans])=>`<span class="no">${l}</span> 정답은 ${ans}`),...S1C.map(([k,l,ok,w])=>`${ok?'꼭 물어볼 것':'필요 없음'} · <b>${l}</b>: ${w}`)])+next():`<button class="btn" id="ck">확인하기</button>`}`};
+V[2]=()=>{const d=st.done[2];return`<h2>2. 선적 스케줄 확인</h2>
+<div class="mission"><b>미션</b> 빔 화면의 스케줄표를 보고 탈 배를 하나 고르세요.</div>
+<div class="opts">${SHIPS.map(s=>{const c=st.a.ship==s.id;const cls=d?(s.pts==10?'good':c?(s.pts?'sel':'bad'):''):c?'sel':'';return`<label class="opt ${cls}"><input type="radio" name="ship" value="${s.id}"${c?' checked':''}${d?' disabled':''}><span><b>${s.vn}</b><small>${s.line}${d?` · ${s.pts==10?'가장 좋음':s.pts?'가능':'안 됨'} · ${s.why}`:''}</small></span></label>`}).join('')}</div>
+<div class="mission"><b>질문</b> 고른 배에 실으려면 컨테이너는 언제까지 터미널에 들어가야 할까요?</div>
+<div class="opts">${[['doc','서류마감 시간까지'],['cut','반입마감 시간까지'],['etd','출항(ETD) 날까지']].map(([k,l])=>{const c=st.a.q2==k;return`<label class="opt ${d?(k=='cut'?'good':c?'bad':''):c?'sel':''}"><input type="radio" name="q2" value="${k}"${c?' checked':''}${d?' disabled':''}><span>${l}</span></label>`}).join('')}</div>
+${d?fb(st.pts[2],MAX[1],[`반입마감(Cargo Closing)까지 컨테이너가 터미널에 들어가야 합니다. 서류마감은 B/L 정보를 넘기는 시간입니다.`,`이후 단계는 <b>BLUE OCEAN 2602E</b> 기준으로 진행합니다.`])+next():`<button class="btn" id="ck">확인하기</button>`}`};
+V[3]=()=>{const d=st.done[3],s=ship(),items=S3.map(x=>x[0]=='of'?[...x.slice(0,2),s.of*FX,...x.slice(3)]:x);const sum=items.filter(x=>x[3]).reduce((a,x)=>a+x[2],0);const ch=[sum,sum-s.of*FX,sum+220000+150000,sum-420000];st.ch3=st.ch3||ch.map((v,i)=>[v,i]).sort((a,b)=>((a[0]*7)%5)-((b[0]*7)%5)).map(x=>x[0]);
+return`<h2>3. 운임 견적 회신</h2>
+<div class="mission"><b>미션</b> 빔 화면의 운임표를 보세요. 조건은 <b>CIF 상해</b>. 우리 화주(수출자)가 내야 할 것만 견적에 넣으세요.</div>
+<table class="rate"><tbody>${items.map(([k,l,v,ok,w])=>{const c=!!st.a['r3_'+k];const cls=d?(c==ok?'good':'bad'):c?'inc':'';return`<tr class="${cls}"><td style="width:34px"><input type="checkbox" id="r3_${k}" aria-label="${l}"${c?' checked':''}${d?' disabled':''}></td><td><label for="r3_${k}">${l}</label>${d?`<div class="mute">${ok?'넣음':'빼야 함'} · ${w}</div>`:''}</td>${d?`<td class="r">${won(v)}</td>`:''}</tr>`}).join('')}</tbody></table>
+<div class="mission"><b>질문</b> 화주에게 회신할 견적 합계는?</div>
+<div class="opts">${st.ch3.map(v=>{const c=st.a.q3==v;return`<label class="opt ${d?(v==sum?'good':c?'bad':''):c?'sel':''}"><input type="radio" name="q3" value="${v}"${c?' checked':''}${d?' disabled':''}><span>${won(v)}</span></label>`}).join('')}</div>
+${d?fb(st.pts[3],MAX[2],[`CIF는 수출자가 도착항까지의 해상운임과 보험을 부담합니다. 도착지 비용(DTHC, 수입통관)은 수입자 몫입니다.`,`합계 ${won(sum)} = 해상운임 ${won(s.of*FX)} + THC + DOC + SEAL + 내륙운송`,`보험료는 보험사 견적을 받아 따로 안내합니다.`])+next():`<button class="btn" id="ck">확인하기</button>`}`};
+V[4]=()=>{const d=st.done[4],s=info();const rows=S4.map(x=>x[0]=='ship'?[x[0],x[1],`${s.line} · ${s.vn}`,true]:x);return`<h2>4. 부킹</h2>
+<div class="mission"><b>미션</b> 선사에 보낼 부킹 요청서 초안입니다. 의뢰 내용과 비교해서 <b>틀린 칸을 모두 눌러</b> 표시하세요.</div>
+<div class="doc"><div class="hd">BOOKING REQUEST · ${esc(s.line)}</div>${rows.map(([k,l,v,ok,w])=>{const c=!!st.a['b4_'+k];const cls=d?((!ok)==c?'good':'bad'):c?'sel':'';return`<div class="row ${cls}" data-k="${k}" role="button" tabindex="0" aria-pressed="${c}"><span class="k">${l}</span><span class="v">${esc(v)}${d&&!ok?`<div class="mute">→ ${w}</div>`:''}</span><span class="tg">${d?(ok?'맞음':'틀림'):c?'틀림':'확인'}</span></div>`}).join('')}</div>
+<div class="mission"><b>질문</b> 부킹 컨펌을 받으면 운송사에 꼭 넘길 정보를 모두 고르세요.</div>
+<div class="opts">${S4Q.map(([k,l,ok])=>{const c=!!st.a['q4_'+k];return`<label class="opt ${d?(c==ok?'good':'bad'):c?'sel':''}"><input type="checkbox" id="q4_${k}"${c?' checked':''}${d?' disabled':''}><span>${l}</span></label>`}).join('')}</div>
+${d?fb(st.pts[4],MAX[3],['도착항, 컨테이너 규격, 위험물 여부가 틀리면 엉뚱한 곳으로 가거나 선적이 거절됩니다.','운송사에는 컨테이너를 빼고 넣는 데 필요한 정보만 넘깁니다. 운임과 견적가는 넘기지 않습니다.'])+next():`<button class="btn" id="ck">확인하기</button>`}`};
+V[5]=()=>{const d=st.done[5],s=info(),F=S5F(s);return`<h2>5. 운송오더</h2>
+<div class="mission"><b>미션</b> 빔 화면의 부킹 조회 결과(선사 사이트)를 보고 운송사 배차 담당에게 보낼 오더를 채우세요.</div>
+${F.map(([k,l,o])=>`<div class="f"><label class="l" for="t5_${k}">${l}</label>${sel('t5_'+k,o,st.a['t5_'+k],d)}</div>`).join('')}
+${d?'':''}
+${st.a.t5ok?`${chat([['운송사 김 기사님','공장 도착했는데 포장이 아직 안 끝났다네요.\n2시간은 기다려야 한답니다. 어떻게 할까요?',0,'d']])}
+<div class="mission"><b>돌발</b> 어떻게 대응할까요?</div>
+<div class="opts">${[['a','화주에게 바로 알리고 대기 여부와 대기료를 확인한다. 반입마감 안에 들어가는지도 계산한다'],['b','기사님께 그냥 돌아오라고 한다'],['c','아무에게도 말하지 않고 기다리게 한다']].map(([k,l])=>{const c=st.a.q5==k;return`<label class="opt ${d?(k=='a'?'good':c?'bad':''):c?'sel':''}"><input type="radio" name="q5" value="${k}"${c?' checked':''}${d?' disabled':''}><span>${l}</span></label>`}).join('')}</div>`:''}
+${d?fb(st.pts[5],MAX[4],[...F.filter(([k,,,ans])=>st.a['t5_'+k]!=ans&&!(k=='day'&&s.okDays.includes(st.a.t5_day))).map(([k,l,,ans])=>`<span class="no">${l}</span> 정답은 ${ans}`),'오더 전에 부킹번호로 선사 사이트에서 부킹을 조회해 배, 마감, 공컨 픽업지가 컨펌과 같은지 다시 확인합니다.',`작업일: 화물 준비(1/5) 뒤, 반입마감(${s.cut.split(' ')[0]}) 전이어야 합니다.`,'중량을 알려야 기사님이 맞는 차대를 가져오고 과적을 피합니다.','대기는 화주와 바로 공유합니다. 대기료가 생길 수 있고, 마감을 넘기면 배를 놓칩니다.'])+next():st.a.t5ok?`<button class="btn" id="ck">확인하기</button>`:`<button class="btn" id="send">오더 보내기</button>`}`};
+const EV=s=>[['1/6 08:10','공컨 반출','신항 ○○CY에서 빈 컨테이너 반출'],['1/6 13:40','상차 완료','김해 공장 · 2시간 대기 후 작업'],['1/6 16:20','터미널 반입',`${s.tml} 반입 완료`],['1/6 17:30','수출신고 수리','관세사 신고 · 수출면장 발행'],['1/7 10:00','⚠ 선사 공지',`${s.vn} 출항 지연 · ETD ${s.etd} → ${s.delay.etd}, ETA ${s.eta} → ${s.delay.eta}`,1],['Q','',''],[`${s.delay.etd} 21:00`,'선적 · 출항','ON BOARD · B/L 발행'],['Q2','',''],[`${s.delay.eta} 06:00`,'상해 입항','도착 · 수입자에게 도착 통지']];
+V[6]=()=>{const d=st.done[6],s=info();
+const q6=`<div class="mission"><b>돌발</b> 빔 화면의 선사 공지를 보세요. 출항이 하루 밀렸습니다. 어떻게 할까요?</div><div class="opts">${[['a',`화주에게 바로 바뀐 일정을 알린다 (도착 ${s.delay.eta}, 납기 1/15까지 여유 ${s.delay.left})`],['b','배가 떠나면 그때 알려 준다'],['c','컨테이너를 빼서 다른 배로 바꾼다']].map(([k,l])=>{const c=st.a.q6==k;return`<label class="opt ${d?(k=='a'?'good':c?'bad':''):c?'sel':''}"><input type="radio" name="q6" value="${k}"${c?' checked':''}${d?' disabled':''}><span>${l}</span></label>`}).join('')}</div>`;
+const q7=`<div class="mission"><b>질문</b> 화주가 "우리 화물 지금 어디 있어요?" 하고 물으면 무엇으로 조회할까요?</div><div class="opts">${[['a','컨테이너 번호나 B/L 번호로 선사 · 터미널 조회'],['b','화주 사업자번호로 조회'],['c','기사님께 전화해서 물어본다']].map(([k,l])=>{const c=st.a.q7==k;return`<label class="opt ${d?(k=='a'?'good':c?'bad':''):c?'sel':''}"><input type="radio" name="q7" value="${k}"${c?' checked':''}${d?' disabled':''}><span>${l}</span></label>`}).join('')}</div>`;
+return`<h2>6. 화물추적</h2><p class="mute">빔 화면에서 화물이 움직이는 것을 따라가세요.</p>${q6}${q7}
+${d?fb(st.pts[6],MAX[5],['일정이 바뀌면 화주가 묻기 전에 먼저 알립니다. 납기에 문제가 없는지도 같이 알려 줍니다.','배를 바꾸면 컨테이너를 빼고 다시 넣는 비용과 시간이 듭니다. 하루 지연이면 보통 그대로 갑니다.','화물 위치는 컨테이너 번호나 B/L 번호로 선사 · 터미널 사이트에서 조회합니다.'])+next('결과 보기'):`<button class="btn" id="ck">확인하기</button>`}`};
+V[7]=()=>{const t=total();return`<div class="hero"><p style="margin:0">수출 한 건 처리 완료</p><div class="score" style="color:#F6A85A">${t}점</div><p>100점 만점 · 상해 도착까지 마쳤습니다</p></div>
+${STEPS.map((n,i)=>{const p=st.pts[i+1]||0;return`<div class="sb"><span>${i+1}. ${n}</span><span class="tr"><i style="width:${Math.round(p/MAX[i]*100)}%"></i></span><b>${p}/${MAX[i]}</b></div>`}).join('')}
+<h3>오늘 처리한 흐름</h3><div class="flow">${['카톡 의뢰','빠진 정보 확인','배 고르기','견적 회신','부킹 요청','부킹 컨펌','부킹 조회','운송오더','반입','선적 · 출항','도착'].map(x=>`<span>${x}</span>`).join('')}</div>
+<p>포워더는 이 흐름 사이사이에서 화주, 선사, 운송사, 관세사를 이어 줍니다. 일정이 바뀌면 먼저 알리는 것이 가장 중요합니다.</p>
+<button class="btn btn2" id="rs" style="width:100%">처음부터 다시</button>
+<button class="btn btn2" data-case="im" style="width:100%;margin-top:8px">수입 사례 하기</button>
+<p class="foot">회사, 선사, 운임, 일정은 모두 교육용 가상 자료입니다</p>`};
+function render(){bar();paint();bind();save();window.scrollTo?.(0,0)}
+function rerender(){const y=window.scrollY;bar();paint();bind();save();window.scrollTo?.(0,y)}
+function grade(){const a=st.a,n=st.step;let p=0;
+ if(n==1){S1F.forEach(([k,,,ans])=>{if(a['s1_'+k]==ans)p+=2});S1C.forEach(([k,,ok])=>{if(!!a['c1_'+k]==ok)p+=1})}
+ if(n==2){const s=SHIPS.find(x=>x.id==a.ship);p+=s?s.pts:0;if(a.q2=='cut')p+=5}
+ if(n==3){const s=ship();S3.forEach(([k,,,ok])=>{if(!!a['r3_'+k]==ok)p+=2});const sum=S3.filter(x=>x[3]).reduce((q,x)=>q+(x[0]=='of'?s.of*FX:x[2]),0);if(+a.q3==sum)p+=6}
+ if(n==4){S4.forEach(([k,,,ok])=>{if(!!a['b4_'+k]==!ok)p+=1});S4Q.forEach(([k,,ok])=>{if(!!a['q4_'+k]==ok)p+=1})}
+ if(n==5){const s=info();S5F(s).forEach(([k,,,ans])=>{if(a['t5_'+k]==ans||(k=='day'&&s.okDays.includes(a.t5_day)))p+=2});if(a.q5=='a')p+=6}
+ if(n==6){if(a.q6=='a')p+=8;if(a.q7=='a')p+=7}
+ st.pts[n]=Math.min(p,MAX[n-1]);st.done[n]=true}
+function filled(){const a=st.a,n=st.step;
+ if(n==1)return S1F.every(([k])=>a['s1_'+k]);if(n==2)return a.ship&&a.q2;if(n==3)return a.q3;if(n==5)return a.q5;if(n==6)return a.q6&&a.q7;return true}
+function bind(){
+ $$('select').forEach(e=>e.onchange=()=>{st.a[e.id]=e.value;save()});
+ $$('input[type=checkbox]').forEach(e=>e.onchange=()=>{st.a[e.id]=e.checked;rerender()});
+ $$('input[type=radio]').forEach(e=>e.onchange=()=>{st.a[e.name]=e.value;rerender()});
+ $$('.row[data-k]').forEach(e=>{const f=()=>{if(st.done[4])return;const k='b4_'+e.dataset.k;st.a[k]=!st.a[k];rerender()};e.onclick=f;e.onkeydown=ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();f()}}});
+ const ck=$('#ck');if(ck)ck.onclick=()=>{if(!(st.case=='im'?filledI():filled())){ck.textContent='아직 안 고른 칸이 있어요';setTimeout(()=>{if(ck.isConnected)ck.textContent='확인하기'},1600);return}(st.case=='im'?gradeI:grade)();rerender()};
+ const nx=$('#nx');if(nx)nx.onclick=()=>{st.step=st.step==0?(st.done[1]?Math.min(7,Object.keys(st.done).length+1):1):st.step+1;render()};
+ const rs=$('#rs');if(rs)rs.onclick=()=>{st=fresh(st.case);st.step=1;render()};
+ const sd=$('#send');if(sd)sd.onclick=()=>{const F=st.case=='im'?S5FI:S5F(info());if(!F.every(([k])=>st.a['t5_'+k])){sd.textContent='아직 안 고른 칸이 있어요';setTimeout(()=>{if(sd.isConnected)sd.textContent='오더 보내기'},1600);return}st.a.t5ok=true;rerender()};
+ const ev=$('#ev');if(ev)ev.onclick=()=>{st.ev++;rerender()};
+ $$('[data-case]').forEach(b=>b.onclick=()=>{st=fresh(b.dataset.case);st.step=1;render()});
+ const ts=$('#toscr');if(ts)ts.onclick=()=>{try{location.hash='screen'}catch(e){}window.__scr&&window.__scr()};
+}
+
+const URL0='https://hjh89hjh89-tech.github.io/forwarding-sim/';
+let sc={s:0,rv:false,ev:0,c:'ex'};
+const QRI='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAADI0lEQVR4nO1cUW7lMAjEUf+dG+z9j9UbJCdghQHbSVoSPYmnbXdGUWo7tqoHIwIYpzC9hH15bR0RFgaAcAJAOAEgnH9OOKVjlbY+KOvlPk2DHkOA5GnCqawgIrnvRS4y3g66TtOgjhDgaoZwPvSPkLJu0qhbqSzXXphI7u06TYM6QoCriVztEKPZWEpC2k3ujaKXEAzqCADhvEU4u7/9d7/aq189gZT/+BTL45knYOGvsqvsfXn7+0jxewf/yN+4YOHvEc5u8b2NVabaDKnePbw6Tvtpv/EVLC+tIizMs6s89SWSaiPs49JojsHRZYUeA0A4afnVdWRQT3f+1Gwq8eaurE2GOgJAOFnC4U8jp6VYW1KKN3/1O8ofSb3qU6gjBLia5QMUzVPta0uftlf93mg6pVV7hOUNqCMAhJMhHJKE1OZ7UmpRWWIraiPakPY27G3rQh0BIJw0rnKzpWpRnZmkXd+B1a5tsgqroY4AEE4mV6sXAxzJSTpuPqo3YFdvAK4m5ldZw6v1ULti8FyrEhi1Kw+wPJn0FbAwgnNPreUYZPNLj+ObuwHwASKAcomxFWvo1GOoKbDqMK4qXcHVCOBqWs6qmmntu/+t2mptiay2I7CvWnklz6RicIM6QoCrmfWrVcgoxSoty2reahVyjhGtaEX96j3A1SwfgDy5OqInTatec63dZYUPEAFcTcwDkO/1G1pmYA6prCqgB2JQRwRwNTG/ympRj6aVzYRatNWNKvKrdwBX03yAr7rsRB1dTwKAq3cAV5P3rap7rT2JegVyVo+wPJt2BRZG6Eet7UXfLzoO9vmoXbkHKJfrrypO1SzcndV5jxX1ADcAV/P91epFVvrIiwDnLJbPgToCQDhpewHV2FlOR6tq26KaTrZOp66gjgAQTqJwin2lamRTi3/baj7EOpUIQh0BIJz3CYe9TlVPY41zWHrsGmcDbwCuvuMbQWUqZSE/gq11AtKvmx3FgjoigKvv+O4Kt++tKUtpoq5Vs+yFjclQRwAI5y15APJ9VR7Fq9ezV8gDhABXM4RT8A327wHKBYBwAkA4Af4H4fwFBOJQK44Gvy8AAAAASUVORK5CYII=';
+const qr=(el,n)=>{el.innerHTML=`<img src="${QRI}" width="${n}" height="${n}" alt="학생 접속 QR 코드" style="display:block;image-rendering:pixelated">`};
+const steps=()=>`<div class="stp">${['시작',...(sc.c=='im'?STEPS_I:STEPS),'정리'].map((x,i)=>`<span class="${i==sc.s?'on':''}">${i==0||i==7?x:i+'. '+x}</span>`).join('')}</div>`;
+const SV={};
+SV[0]=()=>{const im=sc.c=='im',k=im?'수입':'수출',on='background:#14213D;color:#fff;border-color:#14213D';return`${steps()}<div class="hero" style="padding:34px 40px"><h1 style="font-size:52px">포워딩 실무 체험 · ${k}</h1><p style="font-size:24px">신입 포워더가 되어 ${k} 한 건을 처음부터 끝까지 처리합니다. 화면의 자료를 보고 휴대폰으로 답을 고르세요.</p></div>
+<div class="qrbig"><div class="q" id="qb"></div><div><h2>휴대폰으로 QR을 찍으세요</h2><p style="font-size:24px">로그인 없이 바로 열립니다. 이름은 적지 않습니다.<br>첫 화면에서 <b>${k} 사례 시작</b>을 누르세요.</p><p class="mute" style="word-break:break-all">${URL0}</p><div class="flow">${(im?STEPS_I:STEPS).map((x,i)=>`<span style="font-size:20px">${i+1}. ${x}</span>`).join('')}</div>
+<p style="margin-top:14px"><button class="btn2" data-sc="ex" style="font-size:18px;padding:8px 18px;${im?'':on}">수출 사례</button> <button class="btn2" data-sc="im" style="font-size:18px;padding:8px 18px;${im?on:''}">수입 사례</button></p></div></div>`};
+SV[1]=()=>`${steps()}<h2>1. 의뢰 접수</h2><div class="cols"><div>${chat([['한빛전자 이 대리','과장님 안녕하세요~ 다음 주에 상해로 냉장고 부품 나갈 게 있어요.\n40HC 한 대 정도 될 것 같고 공장은 김해입니다.\n1월 5일부터 상차 가능해요. 운임이랑 스케줄 부탁드려요!',0,'']])}${sc.rv?chat([['우리 (포워더)','중량, 위험물 여부, 거래 조건, 도착 희망일 확인 부탁드립니다!',1],['한빛전자 이 대리','중량은 18톤 정도고 일반 화물이에요(위험물 아님).\n조건은 CIF 상해, 1월 15일까지 상해 도착하면 됩니다!',0,'']]):''}</div>
+<div><div class="mission"><b>미션 1</b> 카톡을 보고 접수표 채우기<br><b>미션 2</b> 견적을 내려면 더 물어볼 것 고르기</div>${sc.rv?`<table class="st"><tr><th colspan=2>정답 · 접수표</th></tr>${S1F.map(([,l,,a])=>`<tr><td>${l}</td><td class="r">${a}</td></tr>`).join('')}<tr class="g"><td colspan=2>더 물어볼 것: 중량 · 위험물 여부 · 거래 조건 · 도착 희망일</td></tr></table>`:''}</div></div>`;
+SV[2]=()=>`${steps()}<h2>2. 선적 스케줄 확인</h2><div class="mission"><b>조건</b> 화물 준비 <b>1/5</b> · 상해 도착 <b>1/15까지</b> · 40HC 1대 · 부산 → 상해</div>
+<table class="st"><tr><th>선명</th><th>선사 · 터미널</th><th>서류마감</th><th>반입마감</th><th>출항 ETD</th><th>도착 ETA</th></tr>${SHIPS.map(s=>`<tr class="${sc.rv?(s.pts==10?'g':s.pts?'y':'x'):''}"><td><b>${s.vn}</b>${sc.rv?`<span class="why">${s.pts==10?'가장 좋음':s.pts?'가능':'안 됨'} · ${s.why}</span>`:''}</td><td>${s.line}<span class="why">${s.tml}</span></td><td>${s.doc}</td><td><b>${s.cut}</b></td><td>${s.etd}</td><td>${s.eta}</td></tr>`).join('')}</table>
+${sc.rv?`<div class="ans"><b>정답</b> BLUE OCEAN 2602E · 컨테이너는 <b>반입마감</b>까지 터미널에 들어가야 합니다 (서류마감은 B/L 정보 마감)</div>`:`<p class="mute">질문 · 고른 배에 실으려면 컨테이너는 언제까지 터미널에 들어가야 할까?</p>`}`;
+SV[3]=()=>{const s=SHIPS[1];const items=S3.map(x=>x[0]=='of'?[x[0],x[1],s.of*FX,x[3],x[4]]:x);const sum=items.filter(x=>x[3]).reduce((a,x)=>a+x[2],0);
+return`${steps()}<h2>3. 운임 견적 회신</h2><div class="mission"><b>조건</b> 거래 조건 <b>CIF 상해</b> · 환율 1달러 = 1,400원 · ${s.line} ${s.vn} · 우리 화주(수출자)가 낼 것만 견적에</div>
+<table class="st"><tr><th>항목</th><th style="text-align:right">금액 (가상)</th></tr>${items.map(([k,l,v,ok,w])=>`<tr class="${sc.rv?(ok?'g':'x'):''}"><td>${l}${k=='of'?' · USD 380':''}${sc.rv?`<span class="why">${ok?'넣음':'빼기'} · ${w}</span>`:''}</td><td class="r">${k=='of'?'USD 380':won(v)}</td></tr>`).join('')}</table>
+${sc.rv?`<div class="ans"><b>정답 ${won(sum)}</b> = 해상운임 532,000 (380 × 1,400) + THC 190,000 + DOC 50,000 + SEAL 10,000 + 내륙운송 420,000 · 보험료는 별도</div>`:''}`};
+SV[4]=()=>{const s=info();const rows=S4.map(x=>x[0]=='ship'?[x[0],x[1],`${s.line} · ${s.vn}`,true]:x);
+return`${steps()}<h2>4. 부킹</h2><div class="cols"><div><table class="st"><tr><th colspan=2>BOOKING REQUEST (초안) · 틀린 칸 찾기</th></tr>${rows.map(([k,l,v,ok,w])=>`<tr class="${sc.rv?(ok?'':'x'):''}"><td>${l}</td><td><b>${esc(v)}</b>${sc.rv&&!ok?`<span class="why">→ ${w}</span>`:''}</td></tr>`).join('')}</table></div>
+<div><div class="mission"><b>의뢰 내용</b><br>부산 → 상해 (CNSHA)<br>40HC × 1 · 18톤<br>냉장고 부품 · 일반 화물</div>${sc.rv?`<div class="conf"><b>BOOKING CONFIRMED</b><div class="g"><span>부킹번호</span><b>${s.bk}</b><span>공컨 픽업</span><b>신항 ○○CY</b><span>반입 터미널</span><b>${s.tml}</b><span>서류마감</span><b>${s.doc}</b><span>반입마감</span><b>${s.cut}</b></div></div><div class="ans"><b>운송사에 넘길 것</b> 부킹번호 · 공컨 픽업 CY · 반입 터미널 · 반입마감 (운임 · 견적가는 X)</div>`:''}</div></div>`};
+SV[5]=()=>{const s=info();return`${steps()}<h2>5. 운송오더</h2><div class="cols"><div><div class="conf"><b>부킹 조회 · ${s.line} 사이트 (가상)</b><div class="g"><span>부킹번호</span><b>${s.bk}</b><span>선명</span><b>${s.vn}</b><span>공컨 픽업</span><b>신항 ○○CY</b><span>반입 터미널</span><b>${s.tml}</b><span>반입마감</span><b>${s.cut}</b></div></div><div class="mission"><b>화물</b> 김해 공장 · 1/5부터 상차 가능 · 18톤 · 40HC × 1</div></div>
+<div>${sc.rv?`<table class="st"><tr><th colspan=2>정답 · 운송오더</th></tr>${S5F(s).map(([,l,,a])=>`<tr><td>${l}</td><td class="r">${a}</td></tr>`).join('')}</table><div class="ans"><b>돌발 대응</b> 화주에게 바로 알리고 대기 여부 · 대기료 확인, 반입마감 안에 들어가는지 계산</div>`:chat([['운송사 김 기사님','(오더 보낸 뒤) 공장 도착했는데 포장이 아직 안 끝났다네요.\n2시간은 기다려야 한답니다. 어떻게 할까요?',0,'d']])}</div></div>`};
+SV[6]=()=>{const s=info(),E=EV(s).filter(e=>e[0][0]!='Q');const n=Math.min(sc.ev,E.length-1);
+return`${steps()}<h2>6. 화물추적</h2><div class="cols"><div><ul class="tl">${E.slice(0,n+1).map(e=>`<li class="${e[3]?'warn':''}"><div class="tm">${e[0]}</div><div class="ev">${e[1]}</div><div class="mute">${esc(e[2])}</div></li>`).join('')}</ul>${n<E.length-1?`<button class="btn btn2" id="sev" style="width:auto">다음 소식 →</button>`:''}</div>
+<div><div class="mission"><b>돌발</b> 출항이 하루 밀리면 어떻게 할까?<br><b>질문</b> "우리 화물 지금 어디 있어요?" 무엇으로 조회할까?</div>${sc.rv?`<div class="ans"><b>정답</b> 화주에게 먼저 바뀐 일정 안내 (도착 ${s.delay.eta}, 납기까지 여유 ${s.delay.left}) · 하루 지연이면 그대로 진행</div><div class="ans"><b>정답</b> 컨테이너 번호나 B/L 번호로 선사 · 터미널 조회</div>`:''}</div></div>`};
+SV[7]=()=>`${steps()}<h2>정리 · 포워더가 오늘 한 일</h2><div class="flow">${['카톡 의뢰','빠진 정보 확인','배 고르기','견적 회신','부킹 요청','부킹 컨펌','부킹 조회','운송오더','반입','선적 · 출항','도착'].map(x=>`<span style="font-size:22px;padding:10px 18px">${x}</span>`).join('')}</div>
+<table class="st"><tr><td><b>의뢰 접수</b></td><td>중량 · 위험물 · 거래 조건 · 도착 희망일은 꼭 묻는다</td></tr><tr><td><b>스케줄</b></td><td>화물 준비일과 납기 사이, 반입마감이 맞는 배</td></tr><tr><td><b>견적</b></td><td>거래 조건(CIF · FOB)으로 누가 무엇을 내는지 나눈다</td></tr><tr><td><b>부킹 · 오더</b></td><td>도착항 · 컨 규격 · 위험물을 다시 확인, 오더 전에 부킹 조회, 운송사엔 필요한 정보만</td></tr><tr><td><b>추적</b></td><td>일정이 바뀌면 화주가 묻기 전에 먼저 알린다</td></tr></table>`;
+
+// ===== 수입 사례 =====
+const STEPS_I=['의뢰 접수','스케줄 확인','운임 견적','선적 서류','통관 · 운송오더','화물추적'];
+const SHIPS_I=[
+ {id:'A',line:'한바다라인',vn:'EAST STAR 2603W',tml:'상해 ○○터미널',doc:'1/16 12:00',cut:'1/17 17:00',etd:'1/18',eta:'1/20',of:380,pts:0,why:'상해 반입마감(1/17)이 출고 가능일(1/20)보다 빨라 못 싣습니다'},
+ {id:'B',line:'동해마린',vn:'BLUE OCEAN 2605W',tml:'상해 ○○터미널',doc:'1/21 12:00',cut:'1/22 17:00',etd:'1/23',eta:'1/25',of:350,pts:10,why:'출고(1/20) 뒤 마감까지 여유가 있고, 1/25 입항이라 통관 · 배송 3일을 더해도 납기(2/5)까지 넉넉합니다'},
+ {id:'C',line:'남해쉬핑',vn:'STAR PACIFIC 2604W',tml:'상해 ○○터미널',doc:'1/29 12:00',cut:'1/30 17:00',etd:'1/31',eta:'2/3',of:320,pts:0,why:'운임은 싸지만 2/3 입항에 통관 · 배송 3일을 더하면 2/6이라 납기(2/5)를 넘깁니다'},
+ {id:'D',line:'한바다라인',vn:'GOLDEN WAVE 2606W',tml:'상해 ○○터미널',doc:'1/25 12:00',cut:'1/26 17:00',etd:'1/27',eta:'1/29',of:380,pts:6,why:'실을 수는 있지만 BLUE OCEAN보다 나흘 늦어 여유가 줄어듭니다'}];
+const S1FI=[['kind','업무 구분',['수출','수입'],'수입'],['pol','출발항 (선적항)',['KRPUS 부산','CNSHA 상해','CNNGB 닝보'],'CNSHA 상해'],['pod','도착항 (양하항)',['CNSHA 상해','KRINC 인천','KRPUS 부산'],'KRPUS 부산'],['ctr','컨테이너',['20DC × 1','40DC × 1','40HC × 1','40HC × 2'],'40HC × 1'],['inc','거래 조건',['CIF 부산','FOB 상해','EXW 상해'],'FOB 상해'],['site','배송지',['창원 공장','김해 공장','부산 강서'],'김해 공장'],['ready','출고 가능일',['1/15','1/20','1/25'],'1/20']];
+const S1CI=[['w','화물 중량',true,'배송 차량과 과적 여부가 정해집니다'],['dg','위험물 여부',true,'위험물이면 선사 승인과 할증이 필요하고 수입 요건도 달라집니다'],['shp','상해 공급사(Shipper) 연락처',true,'FOB라 우리가 상해 파트너를 통해 공급사와 출고 · 선적을 맞춰야 합니다'],['due','공장 도착 희망일',true,'어느 배를 탈지 정하는 기준입니다'],['pic','화물 사진',false,'일반 화물 견적에는 없어도 됩니다'],['col','컨테이너 색깔',false,'색은 정할 일이 아닙니다']];
+const S3I=[['of','해상운임 (O/F) · 40HC',null,true,'FOB는 배에 실은 뒤부터 수입자 몫이라 해상운임도 수입자가 냅니다'],['othc','상해 터미널 처리비',220000,false,'FOB라 출발지 비용은 수출자(공급사) 몫'],['thc','부산 터미널 처리비 (THC)',190000,true,'도착지 터미널 비용은 수입자 몫'],['do','D/O 발행비 (D/O FEE)',50000,true,'화물을 내주라는 지시서(D/O) 발행 비용'],['ecc','상해 수출통관 수수료',120000,false,'수출통관은 수출자가 상해에서 합니다'],['cc','수입통관 수수료 (관세사)',150000,true,'수입통관은 수입자가 합니다'],['trk','내륙운송 신항 → 김해 (공컨 반납 포함)',420000,true,'터미널에서 공장까지 싣고 가서, 빈 컨테이너를 반납하는 비용']];
+const S4I=[['ship','선사 · 선명',null,true],['shp','송하인 (Shipper)','SHANGHAI SAMPLE MOTOR CO',true],['cne','수하인 (Consignee)','㈜한빛물산',false,'의뢰는 ㈜한빛전자'],['pol','선적항 (POL)','CNSHA 상해',true],['pod','양하항 (POD)','KRINC 인천',false,'의뢰는 KRPUS 부산'],['ctr','컨테이너','40HC × 1',true],['cmd','품명','ELECTRIC MOTOR PARTS',true],['wt','총중량','25,000 KG',false,'화주는 15톤 정도라고 했습니다']];
+const S4QI=[['bl','B/L 번호',true],['cn','컨테이너 번호',true],['eta','부산 도착 예정일 (ETA)',true],['fee','도착지 비용 (THC · D/O)',true],['price','상해 공급사 물건 단가',false],['cost','우리가 낸 해상운임 원가',false]];
+const IM={bl:'DHM2605-0112',cn:'ABCU 1234567',rel:'1/26 15:00',tml:'신항 ○○터미널',ret:'신항 ○○CY',free:'1/31'};
+const S5FI=[['cn','컨테이너 번호',['ABCU 7654321',IM.cn],IM.cn],['from','픽업지 (화물 든 컨테이너)',['신항 ○○CY',IM.tml,'북항 ○○터미널'],IM.tml],['to','배송지',['창원 공장','김해 공장'],'김해 공장'],['day','작업일',['1/25','1/27','2/6'],'1/27'],['ret','공컨 반납지',['김해 공장',IM.ret,'북항 ○○터미널'],IM.ret],['wt','중량 전달',['15톤이라고 알림','안 알려도 됨'],'15톤이라고 알림']];
+const EVI=[['1/23 21:00','상해 선적 · 출항','BLUE OCEAN 2605W · B/L 발행, 파트너가 선적 서류 송부'],['1/24 10:00','도착 통지 (A/N)','수입자에게 B/L 번호 · 컨 번호 · ETA · 도착지 비용 안내'],['1/25 06:00','부산 입항 · 하선','신항 ○○터미널 반입'],['1/26 15:00','수입신고 수리','관세사 신고 · 수입신고필증 발행'],['1/27 09:30','D/O 발행 · 반출','운임 정산 뒤 D/O 발행, 터미널에서 반출'],['1/27 14:00','김해 공장 하차 완료','빈 컨테이너가 공장에 남았습니다',1]];
+const FLOW_I=['카톡 의뢰','빠진 정보 확인','배 고르기','견적 회신','파트너 통해 부킹','B/L 사본 확인','도착 통지','수입신고 수리','D/O · 반출','배송','공컨 반납'];
+const shipI=()=>SHIPS_I[1];
+const ro=(name,list,ans,d)=>list.map(([k,l])=>{const c=st.a[name]==k;return`<label class="opt ${d?(k==ans?'good':c?'bad':''):c?'sel':''}"><input type="radio" name="${name}" value="${k}"${c?' checked':''}${d?' disabled':''}><span>${l}</span></label>`}).join('');
+const co=(pre,list,d)=>list.map(([k,l,ok])=>{const c=!!st.a[pre+k];return`<label class="opt ${d?(c==ok?'good':'bad'):c?'sel':''}"><input type="checkbox" id="${pre}${k}"${c?' checked':''}${d?' disabled':''}><span>${l}</span></label>`}).join('');
+const ckb=d=>d?'':`<button class="btn" id="ck">확인하기</button>`;
+const itemsI=()=>S3I.map(x=>x[0]=='of'?[x[0],x[1],shipI().of*FX,x[3],x[4]]:x);
+const sumI=()=>itemsI().filter(x=>x[3]).reduce((a,x)=>a+x[2],0);
+const VI={};
+VI[1]=()=>{const d=st.done[1];return`<h2>1. 의뢰 접수</h2>
+<div class="mission"><b>미션 1</b> 빔 화면의 카톡 의뢰를 보고 수입 접수표를 채우세요.</div>
+${S1FI.map(([k,l,o])=>`<div class="f"><label class="l" for="s1_${k}">${l}</label>${sel('s1_'+k,o,st.a['s1_'+k],d)}</div>`).join('')}
+<div class="mission"><b>미션 2</b> 견적을 내려면 더 물어봐야 할 것을 모두 고르세요.</div>
+<div class="opts">${co('c1_',S1CI,d)}</div>
+${d?fb(st.pts[1],MAX[0],[...S1FI.filter(([k,,,ans])=>st.a['s1_'+k]!=ans).map(([k,l,,ans])=>`<span class="no">${l}</span> 정답은 ${ans}`),...S1CI.map(([k,l,ok,w])=>`${ok?'꼭 물어볼 것':'필요 없음'} · <b>${l}</b>: ${w}`)])+next():ckb(d)}`};
+VI[2]=()=>{const d=st.done[2];return`<h2>2. 선적 스케줄 확인</h2>
+<div class="mission"><b>미션</b> 빔 화면의 상해 → 부산 스케줄표를 보고 탈 배를 하나 고르세요.</div>
+<div class="opts">${SHIPS_I.map(s=>{const c=st.a.ship==s.id;const cls=d?(s.pts==10?'good':c?(s.pts?'sel':'bad'):''):c?'sel':'';return`<label class="opt ${cls}"><input type="radio" name="ship" value="${s.id}"${c?' checked':''}${d?' disabled':''}><span><b>${s.vn}</b><small>${s.line}${d?` · ${s.pts==10?'가장 좋음':s.pts?'가능':'안 됨'} · ${s.why}`:''}</small></span></label>`}).join('')}</div>
+<div class="mission"><b>질문</b> 부산 터미널에서 컨테이너를 밖으로 가지고 나가려면 먼저 무엇이 끝나야 할까요?</div>
+<div class="opts">${ro('q2',[['eta','배의 부산 입항'],['cc','수입신고 수리'],['site','공장 하차 준비']],'cc',d)}</div>
+${d?fb(st.pts[2],MAX[1],['수입신고가 수리돼야 내국물품이 되어 보세구역인 터미널 밖으로 나갈 수 있습니다. 실제로는 운임 정산과 D/O(화물인도지시서)도 함께 확인합니다.','이후 단계는 <b>BLUE OCEAN 2605W</b> 기준으로 진행합니다.'])+next():ckb(d)}`};
+VI[3]=()=>{const d=st.done[3],s=shipI(),items=itemsI(),sum=sumI();st.ch3=st.ch3||[sum-150000,sum,sum+220000+120000,sum-s.of*FX];
+return`<h2>3. 운임 견적 회신</h2>
+<div class="mission"><b>미션</b> 빔 화면의 운임표를 보세요. 조건은 <b>FOB 상해</b>. 우리 화주(수입자)가 내야 할 것만 견적에 넣으세요.</div>
+<table class="rate"><tbody>${items.map(([k,l,v,ok,w])=>{const c=!!st.a['r3_'+k];const cls=d?(c==ok?'good':'bad'):c?'inc':'';return`<tr class="${cls}"><td style="width:34px"><input type="checkbox" id="r3_${k}" aria-label="${l}"${c?' checked':''}${d?' disabled':''}></td><td><label for="r3_${k}">${l}</label>${d?`<div class="mute">${ok?'넣음':'빼야 함'} · ${w}</div>`:''}</td>${d?`<td class="r">${won(v)}</td>`:''}</tr>`}).join('')}</tbody></table>
+<div class="mission"><b>질문</b> 화주에게 회신할 견적 합계는?</div>
+<div class="opts">${st.ch3.map(v=>{const c=st.a.q3==v;return`<label class="opt ${d?(v==sum?'good':c?'bad':''):c?'sel':''}"><input type="radio" name="q3" value="${v}"${c?' checked':''}${d?' disabled':''}><span>${won(v)}</span></label>`}).join('')}</div>
+${d?fb(st.pts[3],MAX[2],['FOB는 상해에서 배에 실을 때까지 수출자가, 그 뒤 해상운임과 도착지 비용은 수입자가 냅니다.',`합계 ${won(sum)} = 해상운임 ${won(s.of*FX)} + THC + D/O + 통관 수수료 + 내륙운송`,'관세 · 부가세 같은 세금은 견적에 넣지 않고 관세사가 따로 안내합니다.'])+next():ckb(d)}`};
+VI[4]=()=>{const d=st.done[4],s=shipI();const rows=S4I.map(x=>x[0]=='ship'?[x[0],x[1],`${s.line} · ${s.vn}`,true]:x);return`<h2>4. 선적 서류 확인</h2>
+<div class="mission"><b>미션</b> 상해 파트너가 보낸 B/L 사본(초안)입니다. 의뢰 내용과 비교해서 <b>틀린 칸을 모두 눌러</b> 표시하세요.</div>
+<div class="doc"><div class="hd">B/L 사본 (DRAFT) · ${esc(s.line)}</div>${rows.map(([k,l,v,ok,w])=>{const c=!!st.a['b4_'+k];const cls=d?((!ok)==c?'good':'bad'):c?'sel':'';return`<div class="row ${cls}" data-k="${k}" role="button" tabindex="0" aria-pressed="${c}"><span class="k">${l}</span><span class="v">${esc(v)}${d&&!ok?`<div class="mute">→ ${w}</div>`:''}</span><span class="tg">${d?(ok?'맞음':'틀림'):c?'틀림':'확인'}</span></div>`}).join('')}</div>
+<div class="mission"><b>질문</b> 부산 도착 전에 수입자에게 보내는 도착 통지(A/N)에 꼭 넣을 것을 모두 고르세요.</div>
+<div class="opts">${co('q4_',S4QI,d)}</div>
+${d?fb(st.pts[4],MAX[3],['FOB 수입은 우리가 상해 파트너를 통해 부킹하고, 파트너가 선적 뒤 B/L 사본을 보내 줍니다.','수하인, 양하항, 중량이 틀리면 화물을 못 찾거나 통관 · 운송에 문제가 생깁니다. 출항 전에 고쳐 달라고 요청합니다.','도착 통지에는 화물을 찾는 데 필요한 정보만 넣습니다. 물건 단가와 우리 원가는 넣지 않습니다.'])+next():ckb(d)}`};
+VI[5]=()=>{const d=st.done[5];return`<h2>5. 통관 · 운송오더</h2>
+<div class="mission"><b>미션</b> 빔 화면의 수입신고 수리 · 반출 정보를 보고 운송사 배차 담당에게 보낼 오더를 채우세요.</div>
+${S5FI.map(([k,l,o])=>`<div class="f"><label class="l" for="t5_${k}">${l}</label>${sel('t5_'+k,o,st.a['t5_'+k],d)}</div>`).join('')}
+${st.a.t5ok?`${chat([['운송사 김 기사님','터미널 왔는데 이 컨테이너가 아직 반출 불가로 나옵니다.\n어떻게 할까요?',0,'d']])}
+<div class="mission"><b>돌발</b> 어떻게 대응할까요?</div>
+<div class="opts">${ro('q5',[['a','선사에 운임 정산과 D/O 발행을 확인하고, 화주와 기사님께 상황을 바로 공유한다'],['b','기사님께 그냥 빼 오라고 한다'],['c','아무 말 없이 내일 다시 가 보라고 한다']],'a',d)}</div>`:''}
+${d?fb(st.pts[5],MAX[4],[...S5FI.filter(([k,,,ans])=>st.a['t5_'+k]!=ans).map(([k,l,,ans])=>`<span class="no">${l}</span> 정답은 ${ans}`),'작업일: 수입신고 수리(1/26) 뒤, 공장 납기(2/5) 전이어야 합니다. 1/25는 아직 수리 전입니다.','수입은 일이 하나 더 있습니다. 하차가 끝난 빈 컨테이너를 선사가 정한 CY에 반납해야 합니다.','반출 불가는 보통 D/O가 아직 안 나왔거나 통관이 안 끝난 경우입니다. 원인을 확인하고 바로 공유합니다.',`무료 장치 기간(${IM.free}까지, 가상)을 넘기면 보관료가 생길 수 있어 빨리 정리합니다.`])+next():st.a.t5ok?`<button class="btn" id="ck">확인하기</button>`:`<button class="btn" id="send">오더 보내기</button>`}`};
+VI[6]=()=>{const d=st.done[6];return`<h2>6. 화물추적</h2><p class="mute">빔 화면에서 화물이 움직이는 것을 따라가세요.</p>
+<div class="mission"><b>질문</b> 하차가 끝나자 화주가 "빈 컨테이너, 창고로 며칠 써도 되죠?" 하고 묻습니다. 어떻게 답할까요?</div>
+<div class="opts">${ro('q6',[['b','공장에 들어왔으니 마음대로 써도 된다고 한다'],['a',`반납 기한이 있어 늦으면 비용이 생길 수 있다고 안내하고, 선사가 정한 CY(${IM.ret}) 반납 일정을 잡는다`],['c','기사님께 알아서 하시라고 한다']],'a',d)}</div>
+<div class="mission"><b>질문</b> 화주가 "배 들어왔어요?" 하고 물으면 무엇으로 조회할까요?</div>
+<div class="opts">${ro('q7',[['a','B/L 번호나 컨테이너 번호로 선사 · 터미널 조회'],['b','화주 사업자번호로 조회'],['c','상해 공급사에 전화해서 물어본다']],'a',d)}</div>
+${d?fb(st.pts[6],MAX[5],['빈 컨테이너는 선사 것입니다. 선사가 정한 곳에 기한 안에 반납해야 하고, 늦으면 비용이 생길 수 있어 화주에게 미리 안내합니다.','입항 · 반입 여부는 B/L 번호나 컨테이너 번호로 선사 · 터미널 사이트에서 조회합니다.','도착 통지(A/N)를 미리 보내 두면 화주가 통관과 입고를 준비할 수 있습니다.'])+next('결과 보기'):ckb(d)}`};
+VI[7]=()=>{const t=total();return`<div class="hero"><p style="margin:0">수입 한 건 처리 완료</p><div class="score" style="color:#F6A85A">${t}점</div><p>100점 만점 · 김해 공장 도착과 공컨 반납까지 마쳤습니다</p></div>
+${STEPS_I.map((n,i)=>{const p=st.pts[i+1]||0;return`<div class="sb"><span>${i+1}. ${n}</span><span class="tr"><i style="width:${Math.round(p/MAX[i]*100)}%"></i></span><b>${p}/${MAX[i]}</b></div>`}).join('')}
+<h3>오늘 처리한 흐름</h3><div class="flow">${FLOW_I.map(x=>`<span>${x}</span>`).join('')}</div>
+<p>수입은 해외 파트너, 선사, 관세사, 운송사를 이어서 화물이 공장에 들어오고 빈 컨테이너를 반납할 때까지 관리합니다.</p>
+<button class="btn btn2" id="rs" style="width:100%">처음부터 다시</button>
+<button class="btn btn2" data-case="ex" style="width:100%;margin-top:8px">수출 사례 하기</button>
+<p class="foot">회사, 선사, 운임, 일정은 모두 교육용 가상 자료입니다</p>`};
+function gradeI(){const a=st.a,n=st.step;let p=0;
+ if(n==1){S1FI.forEach(([k,,,ans])=>{if(a['s1_'+k]==ans)p+=2});S1CI.forEach(([k,,ok])=>{if(!!a['c1_'+k]==ok)p+=1})}
+ if(n==2){const s=SHIPS_I.find(x=>x.id==a.ship);p+=s?s.pts:0;if(a.q2=='cc')p+=5}
+ if(n==3){S3I.forEach(([k,,,ok])=>{if(!!a['r3_'+k]==ok)p+=2});if(+a.q3==sumI())p+=6}
+ if(n==4){S4I.forEach(([k,,,ok])=>{if(!!a['b4_'+k]==!ok)p+=1});S4QI.forEach(([k,,ok])=>{if(!!a['q4_'+k]==ok)p+=1})}
+ if(n==5){S5FI.forEach(([k,,,ans])=>{if(a['t5_'+k]==ans)p+=2});if(a.q5=='a')p+=8}
+ if(n==6){if(a.q6=='a')p+=8;if(a.q7=='a')p+=7}
+ st.pts[n]=Math.min(p,MAX[n-1]);st.done[n]=true}
+function filledI(){const a=st.a,n=st.step;
+ if(n==1)return S1FI.every(([k])=>a['s1_'+k]);if(n==2)return a.ship&&a.q2;if(n==3)return a.q3;if(n==5)return a.q5;if(n==6)return a.q6&&a.q7;return true}
+// 빔 · PC 기준 자료 (수입)
+const SVI={};
+SVI[1]=()=>`${steps()}<h2>1. 의뢰 접수</h2><div class="cols"><div>${chat([['한빛전자 박 주임','과장님, 이번엔 수입 건이에요!\n상해 공급사에서 모터 부품 40HC 한 대 들어옵니다.\n조건은 FOB 상해고, 1월 20일부터 출고 가능하대요.\n김해 공장으로 받아야 해요. 운임이랑 스케줄 부탁드려요!',0,'']])}${sc.rv?chat([['우리 (포워더)','중량, 위험물 여부, 상해 공급사 연락처, 공장 도착 희망일 확인 부탁드립니다!',1],['한빛전자 박 주임','중량은 15톤 정도, 일반 화물이에요(위험물 아님).\n공급사 담당자 연락처는 바로 보내드릴게요.\n2월 5일까지 공장에 들어오면 됩니다!',0,'']]):''}</div>
+<div><div class="mission"><b>미션 1</b> 카톡을 보고 수입 접수표 채우기<br><b>미션 2</b> 견적을 내려면 더 물어볼 것 고르기</div>${sc.rv?`<table class="st"><tr><th colspan=2>정답 · 접수표</th></tr>${S1FI.map(([,l,,a])=>`<tr><td>${l}</td><td class="r">${a}</td></tr>`).join('')}<tr class="g"><td colspan=2>더 물어볼 것: 중량 · 위험물 여부 · 상해 공급사 연락처 · 공장 도착 희망일</td></tr></table>`:''}</div></div>`;
+SVI[2]=()=>`${steps()}<h2>2. 선적 스케줄 확인</h2><div class="mission"><b>조건</b> 상해 출고 가능 <b>1/20</b> · 김해 공장 도착 <b>2/5까지</b> · 부산 입항 뒤 통관 · 배송에 <b>3일</b> · 40HC 1대 · 상해 → 부산</div>
+<table class="st"><tr><th>선명</th><th>선사 · 터미널</th><th>서류마감</th><th>반입마감</th><th>상해 출항 ETD</th><th>부산 도착 ETA</th></tr>${SHIPS_I.map(s=>`<tr class="${sc.rv?(s.pts==10?'g':s.pts?'y':'x'):''}"><td><b>${s.vn}</b>${sc.rv?`<span class="why">${s.pts==10?'가장 좋음':s.pts?'가능':'안 됨'} · ${s.why}</span>`:''}</td><td>${s.line}<span class="why">${s.tml}</span></td><td>${s.doc}</td><td><b>${s.cut}</b></td><td>${s.etd}</td><td>${s.eta}</td></tr>`).join('')}</table>
+${sc.rv?`<div class="ans"><b>정답</b> BLUE OCEAN 2605W · 터미널 밖으로 나가려면 <b>수입신고 수리</b>가 먼저 (운임 정산 · D/O도 확인)</div>`:`<p class="mute">질문 · 부산 터미널에서 컨테이너를 밖으로 가지고 나가려면 먼저 무엇이 끝나야 할까?</p>`}`;
+SVI[3]=()=>{const s=shipI(),items=itemsI(),sum=sumI();
+return`${steps()}<h2>3. 운임 견적 회신</h2><div class="mission"><b>조건</b> 거래 조건 <b>FOB 상해</b> · 환율 1달러 = 1,400원 · ${s.line} ${s.vn} · 우리 화주(수입자)가 낼 것만 견적에</div>
+<table class="st"><tr><th>항목</th><th style="text-align:right">금액 (가상)</th></tr>${items.map(([k,l,v,ok,w])=>`<tr class="${sc.rv?(ok?'g':'x'):''}"><td>${l}${sc.rv?`<span class="why">${ok?'넣음':'빼기'} · ${w}</span>`:''}</td><td class="r">${k=='of'?'USD '+s.of:won(v)}</td></tr>`).join('')}</table>
+${sc.rv?`<div class="ans"><b>정답 ${won(sum)}</b> = 해상운임 ${won(s.of*FX)} (${s.of} × 1,400) + THC 190,000 + D/O 50,000 + 통관 수수료 150,000 + 내륙운송 420,000 · 세금은 관세사가 따로 안내</div>`:''}`};
+SVI[4]=()=>{const s=shipI();const rows=S4I.map(x=>x[0]=='ship'?[x[0],x[1],`${s.line} · ${s.vn}`,true]:x);
+return`${steps()}<h2>4. 선적 서류 확인</h2><div class="cols"><div><table class="st"><tr><th colspan=2>B/L 사본 (DRAFT) · 틀린 칸 찾기</th></tr>${rows.map(([k,l,v,ok,w])=>`<tr class="${sc.rv?(ok?'':'x'):''}"><td>${l}</td><td><b>${esc(v)}</b>${sc.rv&&!ok?`<span class="why">→ ${w}</span>`:''}</td></tr>`).join('')}</table></div>
+<div><div class="mission"><b>의뢰 내용</b><br>상해 → 부산 (KRPUS)<br>수하인 ㈜한빛전자<br>40HC × 1 · 15톤<br>모터 부품 · 일반 화물</div>${sc.rv?`<div class="ans"><b>도착 통지(A/N)에 넣을 것</b> B/L 번호 · 컨테이너 번호 · 부산 ETA · 도착지 비용 (물건 단가 · 우리 원가는 X)</div>`:'<p class="mute">질문 · 도착 통지(A/N)에 꼭 넣을 것은?</p>'}</div></div>`};
+SVI[5]=()=>`${steps()}<h2>5. 통관 · 운송오더</h2><div class="cols"><div><div class="conf"><b>수입신고 수리 · 반출 정보 (가상)</b><div class="g"><span>B/L 번호</span><b>${IM.bl}</b><span>컨테이너 번호</span><b>${IM.cn}</b><span>수입신고 수리</span><b>${IM.rel}</b><span>반출 장소</span><b>${IM.tml}</b><span>공컨 반납</span><b>${IM.ret}</b><span>무료 장치 기간</span><b>${IM.free}까지</b></div></div><div class="mission"><b>화물</b> 15톤 · 40HC × 1 · 김해 공장 · 2/5까지 도착</div></div>
+<div>${sc.rv?`<table class="st"><tr><th colspan=2>정답 · 운송오더</th></tr>${S5FI.map(([,l,,a])=>`<tr><td>${l}</td><td class="r">${a}</td></tr>`).join('')}</table><div class="ans"><b>돌발 대응</b> 선사에 운임 정산 · D/O 발행 확인, 화주와 기사님께 바로 공유</div>`:chat([['운송사 김 기사님','(오더 보낸 뒤) 터미널 왔는데 이 컨테이너가 아직 반출 불가로 나옵니다.\n어떻게 할까요?',0,'d']])}</div></div>`;
+SVI[6]=()=>{const n=Math.min(sc.ev,EVI.length-1);
+return`${steps()}<h2>6. 화물추적</h2><div class="cols"><div><ul class="tl">${EVI.slice(0,n+1).map(e=>`<li class="${e[3]?'warn':''}"><div class="tm">${e[0]}</div><div class="ev">${e[1]}</div><div class="mute">${esc(e[2])}</div></li>`).join('')}</ul>${n<EVI.length-1?`<button class="btn btn2" id="sev" style="width:auto">다음 소식 →</button>`:''}</div>
+<div><div class="mission"><b>질문</b> "빈 컨테이너, 창고로 며칠 써도 되죠?" 어떻게 답할까?<br><b>질문</b> "배 들어왔어요?" 무엇으로 조회할까?</div>${sc.rv?`<div class="ans"><b>정답</b> 반납 기한과 비용을 안내하고, 선사가 정한 CY(${IM.ret}) 반납 일정을 잡는다</div><div class="ans"><b>정답</b> B/L 번호나 컨테이너 번호로 선사 · 터미널 조회</div>`:''}</div></div>`};
+SVI[7]=()=>`${steps()}<h2>정리 · 수입 한 건에서 포워더가 한 일</h2><div class="flow">${FLOW_I.map(x=>`<span style="font-size:22px;padding:10px 18px">${x}</span>`).join('')}</div>
+<table class="st"><tr><td><b>의뢰 접수</b></td><td>중량 · 위험물 · 공급사 연락처 · 도착 희망일을 묻는다</td></tr><tr><td><b>스케줄</b></td><td>출고일 뒤에 마감, 입항 뒤 통관 · 배송 기간까지 더해 납기 확인</td></tr><tr><td><b>견적</b></td><td>FOB 수입은 해상운임과 도착지 비용이 수입자 몫, 세금은 따로</td></tr><tr><td><b>선적 서류</b></td><td>B/L 사본의 수하인 · 양하항 · 중량을 확인하고, 도착 통지를 보낸다</td></tr><tr><td><b>통관 · 운송</b></td><td>수리와 D/O를 확인하고 반출, 빈 컨테이너는 정한 CY에 반납</td></tr></table>`;
+SVI[0]=()=>SV[0]();
+
+const isPC=()=>location.hash=='#pc'||(!location.hash.startsWith('#screen')&&location.hash!='#m'&&innerWidth>=1100);
+const toPC=h=>h.replace('빔 화면의 자료를 보면서 휴대폰으로 답을 고르세요','왼쪽 기준 자료를 보면서 답을 고르세요').replaceAll('빔 화면의','왼쪽 자료의').replaceAll('빔 화면에서','왼쪽 자료에서');
+function paint(){const pc=isPC();document.documentElement.classList.toggle('pc',pc);const im=st.case=='im';let h=((im&&VI[st.step])||V[st.step])();
+ if(pc&&st.step>=1&&st.step<=6){sc.c=im?'im':'ex';sc.s=st.step;sc.rv=!!st.done[st.step];sc.ev=99;h=`<div class="pcw"><aside class="ref" aria-label="기준 자료">${(im?SVI:SV)[st.step]()}</aside><section>${toPC(h)}</section></div>`}
+ else if(pc)h=toPC(h);
+ $('#app').innerHTML=h}
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(document.documentElement.classList.contains('scr')||!st||!st.a)return;if(isPC()!=document.documentElement.classList.contains('pc'))rerender()},200)});
+function srender(){document.documentElement.classList.add('scr');$('#app').innerHTML=(sc.c=='im'?SVI:SV)[sc.s]()+`<div class="ctl"><button class="btn2" id="pv">← 이전</button>${sc.s>0&&sc.s<7?`<button class="rv${sc.rv?' on':''}" id="rv">${sc.rv?'정답 숨기기':'정답 보기'}</button>`:''}<button class="btn2" id="nv">다음 →</button></div>`+(sc.s>0?`<div class="qrs"><div id="qs"></div>학생 접속</div>`:'');
+ const qb=$('#qb');if(qb)qr(qb,330);const qs=$('#qs');if(qs)qr(qs,110);
+ const go=d=>{sc.s=Math.max(0,Math.min(7,sc.s+d));sc.rv=false;sc.ev=0;srender();window.scrollTo?.(0,0)};
+ $('#pv').onclick=()=>go(-1);$('#nv').onclick=()=>go(1);const rv=$('#rv');if(rv)rv.onclick=()=>{sc.rv=!sc.rv;if(sc.s==6&&sc.rv)sc.ev=99;srender()};
+ const se=$('#sev');if(se)se.onclick=()=>{sc.ev++;srender()};
+ $$('[data-sc]').forEach(b=>b.onclick=()=>{sc.c=b.dataset.sc;srender()});}
+window.__scr=()=>{if(!document.documentElement.classList.contains('scr'))srender()};
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#screen')){if(location.hash=='#screen-im')sc.c='im';srender()}else{document.documentElement.classList.remove('scr');st&&st.a?render():start()}});
+addEventListener('keydown',e=>{if(!document.documentElement.classList.contains('scr'))return;if(e.key=='ArrowRight'||e.key=='PageDown'){$('#nv')?.click()}else if(e.key=='ArrowLeft'||e.key=='PageUp'){$('#pv')?.click()}else if(e.key=='a'||e.key=='A'){$('#rv')?.click()}});
+const start=d=>{if(location.hash.startsWith('#screen')){if(location.hash=='#screen-im')sc.c='im';srender();return}st=d&&d.a?d:(()=>{try{const x=JSON.parse(localStorage.getItem('fwsim1'));return x&&x.a?x:fresh()}catch(e){return fresh()}})();if(st.step>0&&!st.done[st.step]&&st.step!=1)st.step=st.step;render()};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
